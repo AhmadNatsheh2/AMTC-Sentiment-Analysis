@@ -16,7 +16,7 @@ A selective-inference architecture that reserves expensive Transformer computati
 |---|---|---|
 | **Ahmad Natsheh** | Palestine Ahliya University | [ahmadnatshehk@gmail.com](mailto:ahmadnatshehk@gmail.com) · [@AhmadNatsheh2](https://github.com/AhmadNatsheh2) |
 | **Sanabel Aljazzar** | Palestine Ahliya University | [sanabelgazzar49@gmail.com](mailto:sanabelgazzar49@gmail.com) · [@sanabelgazzar49-lab](https://github.com/sanabelgazzar49-lab) |
-| **Marwa Abu Ghabosh** | Palestine Ahliya University | — |
+| **Marwa Abu Ghabosh** | Palestine Ahliya University | [22317052@paluniv.edu.ps](mailto:22317052@paluniv.edu.ps) · [@22317052-creator](https://github.com/22317052-creator) |
 | **Dr. Jamal Zraqou** | University of Petra | [jamal.zraqou@uop.edu.jo](mailto:jamal.zraqou@uop.edu.jo) |
 
 **Palestine Ahliya University:** M.Sc. Students’ Research Club, Faculty of Postgraduate Studies, Bethlehem, Palestine.
