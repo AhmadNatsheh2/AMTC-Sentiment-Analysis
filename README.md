@@ -6,9 +6,24 @@
 
 A selective-inference architecture that reserves expensive Transformer computation for examples that need it.
 
-[Methodology](#how-amtc-works) · [Results](#experimental-results) · [Code](#research-code-and-reproducibility) · [Data](#datasets-and-sources)
+[Authors](#authors-and-affiliations) · [Methodology](#how-amtc-works) · [Results](#experimental-results) · [Code](#research-code-and-reproducibility) · [Data](#datasets-and-sources)
 
 </div>
+
+## Authors and affiliations
+
+| Author | Affiliation | Contact |
+|---|---|---|
+| **Ahmad Natsheh** | Palestine Ahliya University | [ahmadnatshehk@gmail.com](mailto:ahmadnatshehk@gmail.com) · [GitHub](https://github.com/AhmadNatsheh2) |
+| **Sanabel Aljazzar** | Palestine Ahliya University | [sanabelgazzar49@gmail.com](mailto:sanabelgazzar49@gmail.com) · [GitHub](https://github.com/sanabelgazzar49-lab) |
+| **Marwa Abu Ghabosh** | Palestine Ahliya University | — |
+| **Dr. Jamal Zraqou** | University of Petra | — |
+
+**Palestine Ahliya University:** M.Sc. Students’ Research Club, Faculty of Postgraduate Studies, Bethlehem, Palestine.
+
+**University of Petra:** Department of Computer Science, Faculty of Information Technology, Amman, Jordan.
+
+**Related project repository:** [AMTC-Sentiment-Analysis — Sanabel Aljazzar](https://github.com/sanabelgazzar49-lab/AMTC-Sentiment-Analysis).
 
 ## Project overview
 
