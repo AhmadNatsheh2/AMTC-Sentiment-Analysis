@@ -1,10 +1,123 @@
-# Arabic data sources
+<div align="center">
 
-- Exact dataset loaded by the notebook: https://huggingface.co/datasets/asas-ai/Arabic_Sentiment_Twitter_Corpus
-- Original distribution linked by the dataset card: https://www.kaggle.com/datasets/mksaad/arabic-sentiment-twitter-corpus
-- The Hugging Face mirror identifies its license as CDLA-Sharing-1.0; review the upstream terms and platform rules before any redistribution.
-- Arabic WordNet through Open Multilingual Wordnet: https://www.nltk.org/howto/wordnet.html
-- CAMeL Tools: https://github.com/CAMeL-Lab/camel_tools
-- Transformer candidates: https://huggingface.co/UBC-NLP/MARBERT and https://huggingface.co/UBC-NLP/ARBERT
+# AMTC
+### Adaptive Multi-Tokenization Cascade
+**Resource-aware sentiment analysis for English and Arabic**
 
-The raw tweets and row-level predictions are not redistributed in this public source package.
+A selective-inference architecture that reserves expensive Transformer computation for examples that need it.
+
+[Methodology](#how-amtc-works) · [Results](#experimental-results) · [Code](#research-code-and-reproducibility) · [Data](#datasets-and-sources)
+
+</div>
+
+## Project overview
+
+Transformer models such as BERT and MARBERT are effective for sentiment classification, but applying them to every text may consume unnecessary computation. **AMTC investigates whether a lightweight, adaptive cascade can retain useful classification performance while reducing reliance on the Transformer.**
+
+Rather than adopting a single tokenization strategy or running every model on every input, AMTC combines complementary LSTM models with different tokenizers and selects the prediction stage according to confidence, agreement and input-quality risk. The project investigates both English and Arabic Twitter sentiment, where morphological variation and out-of-vocabulary (OOV) words pose different challenges.
+
+**Research contributions**
+
+- A three-stage cascade with selective escalation instead of always-on Transformer inference.
+- Complementary word/character or morphology/character tokenizations, selected and evaluated experimentally.
+- Separate development partitions for model selection, calibration, decision thresholds and routing, with overlap audits.
+- Two operating points: efficiency-oriented **AMTC-E** and performance-oriented **AMTC-P**.
+- Evaluation of classification quality, Transformer invocation, actual inference latency, external generalization (English), and controlled OOV recovery.
+
+## How AMTC works
+
+![AMTC selective-inference architecture](assets/amtc-architecture.png)
+
+*Conceptual illustration of the implemented cascade; specific routing rules and thresholds are fitted separately for each language.*
+
+1. **Stage A — lightweight LSTM:** obtains a calibrated prediction using the primary tokenization. Low-risk examples can exit immediately.
+2. **Stage B — complementary LSTM:** examines examples escalated from the first stage using a different tokenization. Predictions, model agreement and risk inform the routing decision.
+3. **Stage C — Transformer:** handles selected difficult examples with BERT (English) or MARBERT (Arabic V4.1), instead of processing every text.
+4. **Operating point:** routing thresholds are determined on development data under target Transformer-use budgets. Actual test or external invocation rates can differ.
+
+| Component | English | Arabic V4.1 |
+|---|---|---|
+| Primary lightweight model | Word LSTM | Morphology LSTM |
+| Complementary lightweight model | Character LSTM | Character LSTM |
+| Transformer | BERT | MARBERT |
+| Nominal efficiency / performance budgets | 20% / 50% | 20% / 45% |
+| Lexical experiment | WordNet OOV recovery | Arabic WordNet / conservative orthography |
+
+## Experimental results
+
+![Reported Macro F1 and Transformer usage within each language](assets/amtc-reported-results.png)
+
+*Summary chart recreated from the saved notebook metrics. The English and Arabic panels use different corpora and must not be interpreted as a head-to-head benchmark.*
+
+| Language & internal test | System | Macro F1 | Transformer usage | Calls avoided vs Transformer-only |
+|---|---|---:|---:|---:|
+| English — Sentiment140 (88,174) | AMTC-E, E0 | **86.07%** | 20.02% | 79.98% |
+| English — Sentiment140 (88,174) | AMTC-P, E0 | **87.06%** | 48.48% | 51.52% |
+| Arabic — ASTC V4.1 (2,440) | AMTC-E | 67.81% | 18.85% | 81.15% |
+| Arabic — ASTC V4.1 (2,440) | AMTC-P | **70.41%** | 43.03% | 56.97% |
+| Arabic — ASTC V4.1 (2,440) | MARBERT calibrated | 73.58% | 100% | 0% |
+
+**Key interpretation:** fewer Transformer calls do not automatically mean a faster system. In the recorded English external resource benchmark, E0 AMTC-E achieved 2.208× speedup (0.3230 versus 0.7133 ms/text). Arabic V4.1 efficiency mode reduced Transformer calls but was slower than MARBERT-only on its recorded resource benchmark (4.898 versus 2.824 ms/text), highlighting the cost of tokenization and routing.
+
+### English: classification and generalization
+
+<p align="center">
+<img src="assets/english-internal-confusion-matrix.png" width="48%" alt="Sentiment140 internal confusion matrix for E0 AMTC-E">
+<img src="assets/english-tweeteval-confusion-matrix.png" width="48%" alt="Strict-decontaminated TweetEval confusion matrix for E0 AMTC-E">
+</p>
+
+*Original notebook figures: internal Sentiment140 test (left) and strictly decontaminated external TweetEval test (right).*
+
+On the exact-decontaminated external TweetEval binary set, AMTC-E E0 achieved 67.63% Macro F1; the general-preprocessing AMTC-P E2 achieved 71.78%, compared with 71.84% for standalone general BERT, while invoking BERT for 83.75% of texts. Domain shift increased routing demand. The separate, small official Sentiment140 benchmark is described in the [detailed experiments](docs/EXPERIMENTS.md).
+
+### Arabic: tokenization and adaptive routing
+
+<p align="center">
+<img src="assets/arabic-model-comparison.png" width="96%" alt="Arabic ASTC model comparison on common test split">
+</p>
+
+*Original V4.1 notebook figure: common historical test split, comparing the cascade, individual LSTMs and Transformer baselines.*
+
+<p align="center">
+<img src="assets/arabic-routing-tradeoff.png" width="48%" alt="Routing trade-off on Arabic routing validation data, not test">
+<img src="assets/arabic-oov-recovery.png" width="48%" alt="Arabic AMTC with and without lexical recovery on historical test">
+</p>
+
+*Original V4.1 notebook figures: routing validation trade-off (left, not test) and controlled lexical recovery (right). Recovery lowered word OOV but did not improve Macro F1 in this test.*
+
+Additional original figures: [English BERT epoch selection](assets/english-bert-epoch-validation.png) · [Arabic equal-budget tokenizer trials](assets/arabic-tokenizer-comparison.png).
+
+## Experimental design and validity
+
+The notebooks distinguish training, model validation, calibration fitting, classification threshold tuning, router fitting, routing tuning and testing. Comparisons include model baselines, adaptive routing policies, resource benchmarking and paired analyses. English uses independent external evaluation and an official manually labelled benchmark; Arabic V4.1 reproduces a previously observed historical holdout and is not an independent external test.
+
+See the **[complete technical documentation](docs/EXPERIMENTS.md)** for split counts, model configuration, exact results by evaluation arm, OOV interventions, source references, and reproduction requirements.
+
+## Research code and reproducibility
+
+| Notebook | Contents |
+|---|---|
+| [English — datatw_ai_english.ipynb](datatw_ai_english.ipynb) | Training, BERT epoch selection, calibration, routing, OOV experiments, internal and external evaluation, error and efficiency analysis |
+| [Arabic — AMTC_Arabic_V4_1_Verified_Full_OOV_Drive.ipynb](AMTC_Arabic_V4_1_Verified_Full_OOV_Drive.ipynb) | Six tokenizers, 24 LSTM trials, four Transformer trials, model selection, OOV comparison, statistical and resource evaluation |
+
+Both source notebooks are intended for Google Colab with a GPU and seed 42. The public English copy retains all research code cells; four local administrative cells for deleting/exporting/downloading Drive files are omitted. The public Arabic copy retains every original code cell. Stored notebook outputs, including raw tweet examples, were cleared; the selected aggregate plots above are separately preserved from the original notebooks.
+
+**Reproduce in an isolated workspace.** Matching historical splits, original data and archived checkpoints are required for exact replay. Do not Run All against the only copy of the original artifacts. The public source has been checked against the supplied originals, but not retrained or independently reproduced. Complete model weights and experimental archives are not included in this public repository.
+
+## Datasets and sources
+
+| Dataset | Purpose | Source |
+|---|---|---|
+| Sentiment140 | English training, internal and official benchmark | [Stanford archive](https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip) |
+| TweetEval sentiment | External English evaluation; binary polar subset | [Original benchmark](https://github.com/cardiffnlp/tweeteval) · [Hugging Face](https://huggingface.co/datasets/cardiffnlp/tweet_eval) |
+| Arabic Sentiment Twitter Corpus (ASTC) | Arabic training and historical internal evaluation | [Hugging Face mirror used by code](https://huggingface.co/datasets/asas-ai/Arabic_Sentiment_Twitter_Corpus) · [Original distribution](https://www.kaggle.com/datasets/mksaad/arabic-sentiment-twitter-corpus) |
+
+The retained datasets contain 1,574,062 English and 34,161 Arabic examples. The research performs binary sentiment classification; neutral samples are excluded where applicable. Data and raw tweet-level predictions are not redistributed here. Consult original data-use terms.
+
+Additional resources: [WordNet](https://www.nltk.org/howto/wordnet.html) · [CAMeL Tools](https://github.com/CAMeL-Lab/camel_tools) · [MARBERT](https://huggingface.co/UBC-NLP/MARBERT) · [ARBERT](https://huggingface.co/UBC-NLP/ARBERT).
+
+## Research scope
+
+Results are transcribed from the original saved notebook outputs. Claims apply to the specific evaluated datasets, versions and hardware; later presentation values not established by the supplied V4.1 notebook are not attributed to it. The project studies efficiency–quality trade-offs, not unconditional superiority over all Transformer systems. No code reuse license has been selected by the authors.
+
+**References and full protocol:** [Detailed experimental documentation](docs/EXPERIMENTS.md).
