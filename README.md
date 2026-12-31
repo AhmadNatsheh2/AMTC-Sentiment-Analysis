@@ -143,11 +143,12 @@ The notebooks are intended for Google Colab with a GPU. English and V4.1 use tra
 
 ## Datasets and sources
 
-| Dataset | Purpose | Source |
-|---|---|---|
-| Sentiment140 | English training, internal and official benchmark | [Kaggle — Sentiment140 training CSV](https://www.kaggle.com/datasets/kazanova/sentiment140) · [Stanford — original archive and official manual test](https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip) |
-| TweetEval sentiment | External English evaluation; binary polar subset | [Original benchmark](https://github.com/cardiffnlp/tweeteval) · [Hugging Face](https://huggingface.co/datasets/cardiffnlp/tweet_eval) |
-| Arabic Sentiment Twitter Corpus (ASTC) | Arabic training and official test evaluation; supplementary development experiments | [Kaggle — original ASTC dataset (mksaad)](https://www.kaggle.com/datasets/mksaad/arabic-sentiment-twitter-corpus) · [Hugging Face mirror used for programmatic loading](https://huggingface.co/datasets/asas-ai/Arabic_Sentiment_Twitter_Corpus) |
+| Dataset / evaluation | Purpose | Data source | Loading method in notebook |
+|---|---|---|---|
+| Sentiment140 (1.6M tweets) | English training and internal test | [Kaggle — Sentiment140 (kazanova)](https://www.kaggle.com/datasets/kazanova/sentiment140) | Reads the saved training CSV from Google Drive |
+| Sentiment140 official manual test | English independent official benchmark | [Stanford original archive](https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip) | Downloads the original official test CSV from the Stanford archive |
+| TweetEval sentiment | External English evaluation | [Cardiff NLP benchmark](https://github.com/cardiffnlp/tweeteval) | Loads the official test split from [Hugging Face](https://huggingface.co/datasets/cardiffnlp/tweet_eval) |
+| Arabic Sentiment Twitter Corpus (ASTC, 56,795 tweets) | Arabic training and official test; V4.1 development experiment | [Kaggle — ASTC (mksaad)](https://www.kaggle.com/datasets/mksaad/arabic-sentiment-twitter-corpus) | Loads the [ASAS AI mirror](https://huggingface.co/datasets/asas-ai/Arabic_Sentiment_Twitter_Corpus), which identifies Kaggle as its data source |
 
 The original source of the Arabic corpus is the Kaggle ASTC dataset; the notebooks retrieve its ASAS AI mirror, whose dataset card cites the original Kaggle distribution. The English dataset retains 1,574,062 examples. The official Arabic evaluation uses a cleaned 25,664-example training/development pool, a primary official test of 11,520 examples, and a secondary deduplicated test of 8,585 examples. The research performs binary sentiment classification; neutral samples are excluded where applicable. Data and raw tweet-level predictions are not redistributed here. Consult original data-use terms.
 
