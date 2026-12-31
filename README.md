@@ -6,7 +6,7 @@
 
 A selective-inference architecture that reserves expensive Transformer computation for examples that need it.
 
-[Authors](#authors-and-affiliations) · [Methodology](#how-amtc-works) · [Results](#experimental-results) · [Code](#research-code-and-reproducibility) · [Data](#datasets-and-sources)
+[Authors](#authors-and-affiliations) · [Methodology](#how-amtc-works) · [Research insight](#research-highlights) · [Results](#experimental-results) · [Code](#research-code-and-reproducibility) · [Data](#datasets-and-sources)
 
 </div>
 
@@ -38,6 +38,39 @@ Rather than adopting a single tokenization strategy or running every model on ev
 - Separate development partitions for model selection, calibration, decision thresholds and routing, with overlap audits.
 - Two operating points: efficiency-oriented **AMTC-E** and performance-oriented **AMTC-P**.
 - Evaluation of classification quality, Transformer invocation, actual inference latency, external generalization (English), and controlled OOV recovery.
+
+## Research highlights
+
+> **The central idea is not merely to classify a tweet, but to decide how much computation that particular tweet deserves.** AMTC turns inference into a selective decision process, using complementary evidence before allocating Transformer computation.
+
+| English — internal Sentiment140 | Arabic — official ASTC (three-seed mean) |
+|---|---|
+| **87.06% Macro F1**, AMTC-P versus 87.22% BERT | **70.63% Macro F1**, AMTC-P versus 65.19% morphology LSTM |
+| Only 0.16 percentage points below BERT; **51.52%** of BERT calls avoided | +5.44 percentage points over morphology LSTM; **60.14%** of MARBERT calls avoided |
+| AMTC-E: 86.07% Macro F1, 79.98% of BERT calls avoided | AMTC-E: 68.40% Macro F1, 80.59% of MARBERT calls avoided |
+
+![Measured classification quality vs Transformer invocation on three held-out cohorts](assets/research/operating-points.svg)
+
+*Each point is an observed configuration, not an interpolated performance curve. English uses seed 42; Arabic is averaged across seeds 42, 123 and 2026.*
+
+### The key algorithmic decisions
+
+- **Complementarity:** select a primary LSTM by validation performance and a second LSTM for its ability to recover primary-model errors.
+- **Quality-sensitive routing:** combine calibrated uncertainty with tokenization quality (unknown-token proportion, token fertility and truncation).
+- **Budget-aware selection:** tune routing thresholds on development data with distinct efficiency and performance objectives.
+- **Selective execution:** invoke the second model only for its selected subset, then run the expensive Transformer only for the further selected subset.
+
+This implementation is more than an ensemble that runs all models and averages their outputs. The following original lines from the Arabic official notebook evaluate candidate routing policies under a computation budget:
+
+```python
+g3 = g2 & cand & (not two_stage); r2, r3 = float(g2.mean()), float(g3.mean())
+f = fast_f1(yy, np.where(g3, c, np.where(g2, b, a))); excess = max(0, r2 - MAX_SECOND_RATE) + max(0, r3 - budget)
+key = (-excess, f, -r3, -r2)
+```
+
+The policy prioritizes smaller budget excess, then higher Macro F1, followed by fewer model calls.
+
+**Explore the research:** [Algorithm, original code excerpts, training curves, ablations and interpretation](docs/RESEARCH_INSIGHTS.md) · [Recreate figures from aggregate evidence](analysis/render_research_figures.py) · [Machine-readable figure data](analysis/research_evidence.json).
 
 ## How AMTC works
 
@@ -75,6 +108,12 @@ The following are the manuscript results for the English internal benchmark (see
 
 **Key interpretation:** fewer Transformer calls do not automatically mean a faster system. In the recorded English external resource benchmark, E0 AMTC-E achieved 2.208× speedup (0.3230 versus 0.7133 ms/text). The official Arabic timing benchmark reports 5.37 ms/text for AMTC-E and 2.70 ms/text for MARBERT on Tesla T4, highlighting the cost of tokenization and routing.
 
+### Observed computational cost
+
+![Measured runtime — English external and Arabic official timing benchmarks](assets/research/latency.svg)
+
+The English and Arabic timing experiments are separate; interpret each relative to its own Transformer baseline.
+
 ### English: classification and generalization
 
 <p align="center">
@@ -103,6 +142,16 @@ Both notebooks are retained as part of the research workflow.
 | Standalone MARBERT Macro F1 | 73.58% | 73.53% ± 0.10 pp |
 
 The official results report mean ± sample standard deviation across three training seeds. V4.1 reports a single seed on a different test cohort. Differences between columns describe the two experimental settings, not a controlled performance improvement. Use the official three-seed results when citing the manuscript.
+
+### Official Arabic: model-selection curves and experimental robustness
+
+![Actual Arabic full-run Transformer model selection curves](assets/research/arabic-training-curves.svg)
+
+*Recorded validation Macro F1 and training loss from four full-run Transformer trials. The two plotted epochs are real notebook log entries, not synthetic learning curves.*
+
+![Official Arabic three-seed evaluation and routing ablation](assets/research/arabic-seeds-ablation.svg)
+
+*The three-seed test and routing ablations isolate what the selective cascade contributes. Quality-aware, confidence-only and learned-risk routing yield very similar Macro F1 on this cohort; the Transformer-free version is lower.*
 
 ### Arabic: additional tokenization and routing experiments
 
