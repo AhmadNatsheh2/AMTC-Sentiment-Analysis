@@ -47,10 +47,10 @@ Rather than adopting a single tokenization strategy or running every model on ev
 
 1. **Stage A — lightweight LSTM:** obtains a calibrated prediction using the primary tokenization. Low-risk examples can exit immediately.
 2. **Stage B — complementary LSTM:** examines examples escalated from the first stage using a different tokenization. Predictions, model agreement and risk inform the routing decision.
-3. **Stage C — Transformer:** handles selected difficult examples with BERT (English) or MARBERT (Arabic V4.1), instead of processing every text.
+3. **Stage C — Transformer:** handles selected difficult examples with BERT (English) or MARBERT (Arabic), instead of processing every text.
 4. **Operating point:** routing thresholds are determined on development data under target Transformer-use budgets. Actual test or external invocation rates can differ.
 
-| Component | English | Arabic V4.1 |
+| Component | English | Arabic |
 |---|---|---|
 | Primary lightweight model | Word LSTM | Morphology LSTM |
 | Complementary lightweight model | Character LSTM | Character LSTM |
@@ -60,19 +60,20 @@ Rather than adopting a single tokenization strategy or running every model on ev
 
 ## Experimental results
 
-![Reported Macro F1 and Transformer usage within each language](assets/amtc-reported-results.png)
+The following are the manuscript results for the English internal benchmark (seed 42) and the official Arabic ASTC test (mean across seeds 42, 123 and 2026). The two languages use different corpora.
 
-*Summary chart recreated from the saved notebook metrics. The English and Arabic panels use different corpora and must not be interpreted as a head-to-head benchmark.*
-
-| Language & internal test | System | Macro F1 | Transformer usage | Calls avoided vs Transformer-only |
+| Language & evaluation cohort | System | Macro F1 | Transformer usage | Calls avoided vs Transformer-only |
 |---|---|---:|---:|---:|
 | English — Sentiment140 (88,174) | AMTC-E, E0 | **86.07%** | 20.02% | 79.98% |
 | English — Sentiment140 (88,174) | AMTC-P, E0 | **87.06%** | 48.48% | 51.52% |
-| Arabic — ASTC V4.1 (2,440) | AMTC-E | 67.81% | 18.85% | 81.15% |
-| Arabic — ASTC V4.1 (2,440) | AMTC-P | **70.41%** | 43.03% | 56.97% |
-| Arabic — ASTC V4.1 (2,440) | MARBERT calibrated | 73.58% | 100% | 0% |
+| Arabic — official ASTC (11,520) | Morphological LSTM | 65.19% | 0% | 100% |
+| Arabic — official ASTC (11,520) | AMTC-E | 68.40% | 19.41% | 80.59% |
+| Arabic — official ASTC (11,520) | AMTC-P | **70.63%** | 39.86% | 60.14% |
+| Arabic — official ASTC (11,520) | MARBERT | 73.53% | 100% | 0% |
 
-**Key interpretation:** fewer Transformer calls do not automatically mean a faster system. In the recorded English external resource benchmark, E0 AMTC-E achieved 2.208× speedup (0.3230 versus 0.7133 ms/text). Arabic V4.1 efficiency mode reduced Transformer calls but was slower than MARBERT-only on its recorded resource benchmark (4.898 versus 2.824 ms/text), highlighting the cost of tokenization and routing.
+[Official Arabic per-seed metrics and evaluation protocol](docs/EXPERIMENTS.md#final-manuscript-official-arabic-astc-experiment).
+
+**Key interpretation:** fewer Transformer calls do not automatically mean a faster system. In the recorded English external resource benchmark, E0 AMTC-E achieved 2.208× speedup (0.3230 versus 0.7133 ms/text). The official Arabic timing benchmark reports 5.37 ms/text for AMTC-E and 2.70 ms/text for MARBERT on Tesla T4, highlighting the cost of tokenization and routing.
 
 ### English: classification and generalization
 
@@ -85,7 +86,9 @@ Rather than adopting a single tokenization strategy or running every model on ev
 
 On the exact-decontaminated external TweetEval binary set, AMTC-E E0 achieved 67.63% Macro F1; the general-preprocessing AMTC-P E2 achieved 71.78%, compared with 71.84% for standalone general BERT, while invoking BERT for 83.75% of texts. Domain shift increased routing demand. The separate, small official Sentiment140 benchmark is described in the [detailed experiments](docs/EXPERIMENTS.md).
 
-### Arabic: tokenization and adaptive routing
+### Arabic: additional tokenization and routing experiments
+
+The following figures document the V4.1 development experiment (2,440 test examples). See [development results](docs/EXPERIMENTS.md#arabic-development-experiments--v41) for its separate evaluation protocol.
 
 <p align="center">
 <img src="assets/arabic-model-comparison.png" width="96%" alt="Arabic ASTC model comparison on common test split">
@@ -104,7 +107,7 @@ Additional original figures: [English BERT epoch selection](assets/english-bert-
 
 ## Experimental design and validity
 
-The notebooks distinguish training, model validation, calibration fitting, classification threshold tuning, router fitting, routing tuning and testing. Comparisons include model baselines, adaptive routing policies, resource benchmarking and paired analyses. English uses independent external evaluation and an official manually labelled benchmark; Arabic V4.1 reproduces a previously observed historical holdout and is not an independent external test.
+The notebooks distinguish training, model validation, calibration fitting, classification threshold tuning, router fitting, routing tuning and testing. Comparisons include model baselines, adaptive routing policies, resource benchmarking and paired analyses. English uses independent external evaluation and an official manually labelled benchmark. The official Arabic evaluation preserves the separate ASTC test file; the training experiments use seeds 42, 123 and 2026.
 
 See the **[complete technical documentation](docs/EXPERIMENTS.md)** for split counts, model configuration, exact results by evaluation arm, OOV interventions, source references, and reproduction requirements.
 
@@ -113,11 +116,11 @@ See the **[complete technical documentation](docs/EXPERIMENTS.md)** for split co
 | Notebook | Contents |
 |---|---|
 | [English — datatw_ai_english.ipynb](datatw_ai_english.ipynb) | Training, BERT epoch selection, calibration, routing, OOV experiments, internal and external evaluation, error and efficiency analysis |
-| [Arabic — AMTC_Arabic_V4_1_Verified_Full_OOV_Drive.ipynb](AMTC_Arabic_V4_1_Verified_Full_OOV_Drive.ipynb) | Six tokenizers, 24 LSTM trials, four Transformer trials, model selection, OOV comparison, statistical and resource evaluation |
+| [Arabic development experiment — AMTC_Arabic_V4_1_Verified_Full_OOV_Drive.ipynb](AMTC_Arabic_V4_1_Verified_Full_OOV_Drive.ipynb) | Six tokenizers, 24 LSTM trials, four Transformer trials, model selection, OOV comparison, statistical and resource evaluation |
 
-Both source notebooks are intended for Google Colab with a GPU and seed 42. The public English copy retains all research code cells; four local administrative cells for deleting/exporting/downloading Drive files are omitted. The public Arabic copy retains every original code cell. Stored notebook outputs, including raw tweet examples, were cleared; the selected aggregate plots above are separately preserved from the original notebooks.
+The linked source notebooks are intended for Google Colab with a GPU and seed 42. For the official Arabic evaluation, use the corresponding official-test configuration and the three training seeds. The public English copy retains all research code cells; four local administrative cells for deleting/exporting/downloading Drive files are omitted. The public Arabic copy retains every original code cell. Stored notebook outputs, including raw tweet examples, were cleared; the selected aggregate plots above are separately preserved from the original notebooks.
 
-**Reproduce in an isolated workspace.** Matching historical splits, original data and archived checkpoints are required for exact replay. Do not Run All against the only copy of the original artifacts. The public source has been checked against the supplied originals, but not retrained or independently reproduced. Complete model weights and experimental archives are not included in this public repository.
+**Reproduce in an isolated workspace.** Use the training notebook, recorded splits, original data and archived checkpoints corresponding to the experiment being reproduced. Do not Run All against the only copy of the original artifacts. The public source has been checked against the supplied originals, but not retrained or independently reproduced. Complete model weights and experimental archives are not included in this public repository.
 
 ## Datasets and sources
 
@@ -125,14 +128,14 @@ Both source notebooks are intended for Google Colab with a GPU and seed 42. The 
 |---|---|---|
 | Sentiment140 | English training, internal and official benchmark | [Stanford archive](https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip) |
 | TweetEval sentiment | External English evaluation; binary polar subset | [Original benchmark](https://github.com/cardiffnlp/tweeteval) · [Hugging Face](https://huggingface.co/datasets/cardiffnlp/tweet_eval) |
-| Arabic Sentiment Twitter Corpus (ASTC) | Arabic training and historical internal evaluation | [Hugging Face mirror used by code](https://huggingface.co/datasets/asas-ai/Arabic_Sentiment_Twitter_Corpus) · [Original distribution](https://www.kaggle.com/datasets/mksaad/arabic-sentiment-twitter-corpus) |
+| Arabic Sentiment Twitter Corpus (ASTC) | Arabic training and official test evaluation; supplementary development experiments | [Hugging Face mirror used by code](https://huggingface.co/datasets/asas-ai/Arabic_Sentiment_Twitter_Corpus) · [Original distribution](https://www.kaggle.com/datasets/mksaad/arabic-sentiment-twitter-corpus) |
 
-The retained datasets contain 1,574,062 English and 34,161 Arabic examples. The research performs binary sentiment classification; neutral samples are excluded where applicable. Data and raw tweet-level predictions are not redistributed here. Consult original data-use terms.
+The English dataset retains 1,574,062 examples. The official Arabic evaluation uses a cleaned 25,664-example training/development pool, a primary official test of 11,520 examples, and a secondary deduplicated test of 8,585 examples. The research performs binary sentiment classification; neutral samples are excluded where applicable. Data and raw tweet-level predictions are not redistributed here. Consult original data-use terms.
 
 Additional resources: [WordNet](https://www.nltk.org/howto/wordnet.html) · [CAMeL Tools](https://github.com/CAMeL-Lab/camel_tools) · [MARBERT](https://huggingface.co/UBC-NLP/MARBERT) · [ARBERT](https://huggingface.co/UBC-NLP/ARBERT).
 
 ## Research scope
 
-Results are transcribed from the original saved notebook outputs. Claims apply to the specific evaluated datasets, versions and hardware; later presentation values not established by the supplied V4.1 notebook are not attributed to it. The project studies efficiency–quality trade-offs, not unconditional superiority over all Transformer systems. No code reuse license has been selected by the authors.
+Results are reported from the archived experimental outputs. Claims apply to the specific evaluation cohorts, configurations and hardware described in the [experimental documentation](docs/EXPERIMENTS.md). The project studies efficiency–quality trade-offs, not unconditional superiority over all Transformer systems. No code reuse license has been selected by the authors.
 
 **References and full protocol:** [Detailed experimental documentation](docs/EXPERIMENTS.md).
