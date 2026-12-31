@@ -2,7 +2,53 @@
 
 [← Project overview](../README.md)
 
-Experimental detail from the supplied English final and Arabic V4.1 notebooks. Saved results are reported, not independently reproduced.
+Experimental detail for the final manuscript and the historical experiments. Saved results are reported, not independently retrained.
+
+## Final manuscript: official Arabic ASTC experiment
+
+The paper's primary Arabic evaluation is **not the historical V4.1 holdout**. It preserves the official ASTC test file and uses a fixed split seed of 42 and training seeds 42, 123, and 2026. The original official-test training notebook has not yet been recovered; do not use the V4.1 notebook to claim exact reproduction of this experiment.
+
+| Partition | Rows |
+| --- | ---: |
+| Raw official training file | 45,275 |
+| Cleaned training/development pool | 25,664 |
+| Model training | 19,503 |
+| Validation | 2,053 |
+| Calibration fit | 1,027 |
+| Classification threshold tuning | 1,027 |
+| Router fit | 1,027 |
+| Routing tuning | 1,027 |
+| Official test (primary) | 11,520 |
+| Official deduplicated test (secondary) | 8,585 |
+
+The training file was cleaned of conflicting labels, duplicated and near-duplicated texts, then exact and near overlap with the official test; the primary test file stays intact. Model selection is performed on development data, not test. The paper compares the morphology LSTM, character LSTM, MARBERT and two adaptive routing modes. Nominal tuning budgets are 20% (AMTC-E) and 45% (AMTC-P), not guaranteed test invocation caps.
+
+**Official test results** (mean ± sample SD across three training seeds):
+
+| Model | Macro F1 (%) | MARBERT calls (%) |
+| --- | ---: | ---: |
+| Character LSTM | 60.12 ± 1.52 | 0 |
+| Morphological LSTM | 65.19 ± 0.98 | 0 |
+| MARBERT | 73.53 ± 0.10 | 100 |
+| AMTC-E | 68.40 ± 1.05 | 19.41 ± 1.74 |
+| AMTC-P | 70.63 ± 0.61 | 39.86 ± 2.74 |
+
+The official Arabic timing summary reports 5.37 ms/text for AMTC-E, 5.81 for AMTC-P and 2.70 for MARBERT on Tesla T4. Reduced calls do not imply a speedup.
+
+### Archived evidence and validation
+
+The original aggregate result files are available in the joint project's companion repository at a pinned commit: [per-seed metrics](https://github.com/sanabelgazzar49-lab/AMTC-Sentiment-Analysis/blob/18d5617b460683705d1e5efabece6c0f3f0af91e/ALL_SEEDS_metrics.csv), [mean/SD summary](https://github.com/sanabelgazzar49-lab/AMTC-Sentiment-Analysis/blob/18d5617b460683705d1e5efabece6c0f3f0af91e/SUMMARY_mean_std.csv), [latency](https://github.com/sanabelgazzar49-lab/AMTC-Sentiment-Analysis/blob/18d5617b460683705d1e5efabece6c0f3f0af91e/SUMMARY_latency.csv), [cleaning log](https://github.com/sanabelgazzar49-lab/AMTC-Sentiment-Analysis/blob/18d5617b460683705d1e5efabece6c0f3f0af91e/cleaning_log.csv), and [overlap audit](https://github.com/sanabelgazzar49-lab/AMTC-Sentiment-Analysis/blob/18d5617b460683705d1e5efabece6c0f3f0af91e/overlap.json). They are referenced rather than duplicated here.
+
+Save the first two CSVs locally and run:
+
+```bash
+python verify_official_arabic.py ALL_SEEDS_metrics.csv SUMMARY_mean_std.csv
+```
+
+This read-only checker recomputes accuracy and Macro F1 from per-seed confusion matrices, verifies all 12 model/cohort rows and the three seeds in Tables VII–VIII, and checks mean/sample SD and routing rates. It passed 212 numeric assertions on the archived CSVs and rejects a deliberately altered metric. This verifies the consistency of stored results, **not** an independent training/inference rerun. Exact end-to-end replay still requires the original official-test source, split artifacts and checkpoints.
+
+The English implementation and historical Arabic V4.1 notebook remain unchanged. Historical V4.1 results below are retained for provenance and must not be interpreted as the paper's final Arabic results.
+
 
 ## English experiments
 
@@ -92,7 +138,7 @@ Binary sentiment only (not neutral classification); one random seed; historical 
 - Barbieri, F., Camacho-Collados, J., Neves, L., & Espinosa-Anke, L. (2020). *TweetEval: Unified Benchmark and Comparative Evaluation for Tweet Classification*. Findings of EMNLP. [https://aclanthology.org/2020.findings-emnlp.148/](https://aclanthology.org/2020.findings-emnlp.148/)
 - [NLTK WordNet](https://www.nltk.org/howto/wordnet.html).
 
-## Arabic experiments
+## Historical Arabic experiments — V4.1 (not the final manuscript)
 
 The supplied V4.1 notebook reproduces the historical V2 experiment and tests whether conservative word-level lexical recovery helps a frozen model and cascade. This is a reproduction on a previously observed historical holdout, not a fresh confirmation or external validation.
 
@@ -147,9 +193,9 @@ The notebook is designed for Colab with GPU; it sets up dependencies including C
 
 The notebook reports saved baseline metrics, predictions, model selection, routing and leakage audits, paired tests, OOV intervention comparisons, latency summaries and figures. The final OOV integrity-check cell is present but has no saved output in the supplied notebook. The previous integrity gate reports passing baseline checks. The Arabic archive inventory was reported by the author; its contents have not been independently byte-verified. Verify its manifest before release.
 
-The V4.1 metrics are not the later presentation figures where those differ. Further source or archived evidence is needed to validate later experiments.
+The V4.1 metrics are historical. The official Arabic three-seed aggregate results are separately linked and checked in the final-manuscript section above; the original official training notebook is still required.
 
-## Comparative analysis
+## Historical comparative analysis (English final and Arabic V4.1)
 
 These are saved, within-language internal test results from different corpora, not a head-to-head benchmark between languages.
 
@@ -165,7 +211,7 @@ English internal test n = 88,174; Arabic historical test n = 2,440. English and 
 
 Do not equate a reduction in Transformer invocations with acceleration: the recorded English E0 AMTC-E benchmark achieves 2.208x speedup on its external benchmark sample, whereas Arabic V4.1 efficiency mode is slower than its standalone Transformer on its own recorded resource benchmark. These benchmarks have different data, configurations and hardware contexts.
 
-The results are transcribed from submitted notebooks, not freshly rerun. Later Arabic presentation figures need matching original artifacts before inclusion.
+The historical results are transcribed from submitted notebooks, not freshly rerun. The paper's official Arabic three-seed results are documented and checked separately at the top of this page.
 
 ## English data sources
 
