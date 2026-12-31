@@ -8,6 +8,8 @@ Experimental detail for the final manuscript and the historical experiments. Sav
 
 The paper's primary Arabic evaluation preserves the official ASTC test file and uses a fixed split seed of 42 and training seeds 42, 123, and 2026.
 
+**Source notebook:** [AMTC_Arabic_Official_3Seeds.ipynb](../AMTC_Arabic_Official_3Seeds.ipynb). The original code and saved run outputs include the full official test and the deduplicated secondary evaluation. The notebook also contains a small smoke test; use the full run for manuscript results. The [V4.1 development notebook](../AMTC_Arabic_V4_1_Verified_Full_OOV_Drive.ipynb) remains separately available.
+
 | Partition | Rows |
 | --- | ---: |
 | Raw official training file | 45,275 |
@@ -47,7 +49,7 @@ python verify_official_arabic.py ALL_SEEDS_metrics.csv SUMMARY_mean_std.csv
 
 This read-only checker recomputes accuracy and Macro F1 from per-seed confusion matrices, verifies all 12 model/cohort rows and the three seeds in Tables VII–VIII, and checks mean/sample SD and routing rates. It passed 212 numeric assertions on the archived CSVs and rejects a deliberately altered metric. This verifies the consistency of the stored results. For end-to-end reproduction, use the experiment-specific training notebook, source data, split artifacts and matching checkpoints.
 
-Additional development experiments are documented separately below, with their own evaluation cohorts.
+The [side-by-side Arabic comparison](../README.md#arabic-v41-development-experiment-vs-official-three-seed-evaluation) in the project overview summarizes the two cohorts. Additional development experiments are documented separately below, with their own evaluation cohorts.
 
 
 ## English experiments
