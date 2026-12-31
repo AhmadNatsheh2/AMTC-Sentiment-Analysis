@@ -39,6 +39,10 @@ Rather than adopting a single tokenization strategy or running every model on ev
 - Two operating points: efficiency-oriented **AMTC-E** and performance-oriented **AMTC-P**.
 - Evaluation of classification quality, Transformer invocation, actual inference latency, external generalization (English), and controlled OOV recovery.
 
+## Supplementary research report
+
+[Download the expanded final supplementary PDF (11 pages)](docs/AMTC_Supplementary_File_Final_Edit.pdf) — research overview, original code excerpts, measured results, validation curves, error analysis, and the original supporting tables.
+
 ## Research highlights
 
 > **The central idea is not merely to classify a tweet, but to decide how much computation that particular tweet deserves.** AMTC turns inference into a selective decision process, using complementary evidence before allocating Transformer computation.
