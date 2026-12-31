@@ -145,7 +145,7 @@ The notebooks are intended for Google Colab with a GPU. English and V4.1 use tra
 
 | Dataset | Purpose | Source |
 |---|---|---|
-| Sentiment140 | English training, internal and official benchmark | [Stanford archive](https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip) |
+| Sentiment140 | English training, internal and official benchmark | [Kaggle — Sentiment140 training CSV](https://www.kaggle.com/datasets/kazanova/sentiment140) · [Stanford — original archive and official manual test](https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip) |
 | TweetEval sentiment | External English evaluation; binary polar subset | [Original benchmark](https://github.com/cardiffnlp/tweeteval) · [Hugging Face](https://huggingface.co/datasets/cardiffnlp/tweet_eval) |
 | Arabic Sentiment Twitter Corpus (ASTC) | Arabic training and official test evaluation; supplementary development experiments | [Kaggle — original ASTC dataset (mksaad)](https://www.kaggle.com/datasets/mksaad/arabic-sentiment-twitter-corpus) · [Hugging Face mirror used for programmatic loading](https://huggingface.co/datasets/asas-ai/Arabic_Sentiment_Twitter_Corpus) |
 
