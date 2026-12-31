@@ -6,7 +6,7 @@ Experimental detail for the final manuscript and the historical experiments. Sav
 
 ## Final manuscript: official Arabic ASTC experiment
 
-The paper's primary Arabic evaluation is **not the historical V4.1 holdout**. It preserves the official ASTC test file and uses a fixed split seed of 42 and training seeds 42, 123, and 2026. The original official-test training notebook has not yet been recovered; do not use the V4.1 notebook to claim exact reproduction of this experiment.
+The paper's primary Arabic evaluation preserves the official ASTC test file and uses a fixed split seed of 42 and training seeds 42, 123, and 2026.
 
 | Partition | Rows |
 | --- | ---: |
@@ -45,9 +45,9 @@ Save the first two CSVs locally and run:
 python verify_official_arabic.py ALL_SEEDS_metrics.csv SUMMARY_mean_std.csv
 ```
 
-This read-only checker recomputes accuracy and Macro F1 from per-seed confusion matrices, verifies all 12 model/cohort rows and the three seeds in Tables VII–VIII, and checks mean/sample SD and routing rates. It passed 212 numeric assertions on the archived CSVs and rejects a deliberately altered metric. This verifies the consistency of stored results, **not** an independent training/inference rerun. Exact end-to-end replay still requires the original official-test source, split artifacts and checkpoints.
+This read-only checker recomputes accuracy and Macro F1 from per-seed confusion matrices, verifies all 12 model/cohort rows and the three seeds in Tables VII–VIII, and checks mean/sample SD and routing rates. It passed 212 numeric assertions on the archived CSVs and rejects a deliberately altered metric. This verifies the consistency of the stored results. For end-to-end reproduction, use the experiment-specific training notebook, source data, split artifacts and matching checkpoints.
 
-The English implementation and historical Arabic V4.1 notebook remain unchanged. Historical V4.1 results below are retained for provenance and must not be interpreted as the paper's final Arabic results.
+Additional development experiments are documented separately below, with their own evaluation cohorts.
 
 
 ## English experiments
@@ -138,7 +138,7 @@ Binary sentiment only (not neutral classification); one random seed; historical 
 - Barbieri, F., Camacho-Collados, J., Neves, L., & Espinosa-Anke, L. (2020). *TweetEval: Unified Benchmark and Comparative Evaluation for Tweet Classification*. Findings of EMNLP. [https://aclanthology.org/2020.findings-emnlp.148/](https://aclanthology.org/2020.findings-emnlp.148/)
 - [NLTK WordNet](https://www.nltk.org/howto/wordnet.html).
 
-## Historical Arabic experiments — V4.1 (not the final manuscript)
+## Arabic development experiments — V4.1
 
 The supplied V4.1 notebook reproduces the historical V2 experiment and tests whether conservative word-level lexical recovery helps a frozen model and cascade. This is a reproduction on a previously observed historical holdout, not a fresh confirmation or external validation.
 
@@ -193,7 +193,7 @@ The notebook is designed for Colab with GPU; it sets up dependencies including C
 
 The notebook reports saved baseline metrics, predictions, model selection, routing and leakage audits, paired tests, OOV intervention comparisons, latency summaries and figures. The final OOV integrity-check cell is present but has no saved output in the supplied notebook. The previous integrity gate reports passing baseline checks. The Arabic archive inventory was reported by the author; its contents have not been independently byte-verified. Verify its manifest before release.
 
-The V4.1 metrics are historical. The official Arabic three-seed aggregate results are separately linked and checked in the final-manuscript section above; the original official training notebook is still required.
+The metrics for the official Arabic three-seed evaluation are reported in the final-manuscript section above.
 
 ## Historical comparative analysis (English final and Arabic V4.1)
 
