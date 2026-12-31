@@ -1,0 +1,370 @@
+{
+  "provenance": {
+    "english": "Final manuscript, Table IV (original-preprocessing, no lexical replacement); seed 42; values rounded as in paper. See docs/EXPERIMENTS.md. English CI is from paper.",
+    "arabic": "Official ASTC, n=11,520; archived SUMMARY_mean_std.csv and ALL_SEEDS_metrics.csv; verified against full-run saved outputs in AMTC_Arabic_Official_3Seeds.ipynb. Means and sample SD; 42, 123, 2026.",
+    "transformer_selection": "Arabic full-run notebook cell 8 saved logs, selection stage before three-seed evaluation (seed 42). Smoke-test output excluded. Config 1: batch 16, max_len 128, freeze 8; Config 2: batch 32, max_len 64, freeze 10. Both lr 2e-5.",
+    "latency": "English recorded external resource benchmark, E0; Arabic official three-seed archived SUMMARY_latency.csv, Tesla T4; compare within each panel, not across languages."
+  },
+  "english": {
+    "Internal (n = 88,174)": [
+      {
+        "model": "Character LSTM",
+        "f1_pct": 80.9,
+        "calls_pct": 0.0,
+        "ci95_pct": [
+          80.64,
+          81.16
+        ]
+      },
+      {
+        "model": "Word LSTM",
+        "f1_pct": 83.08,
+        "calls_pct": 0.0,
+        "ci95_pct": [
+          82.83,
+          83.32
+        ]
+      },
+      {
+        "model": "BERT",
+        "f1_pct": 87.22,
+        "calls_pct": 100.0,
+        "ci95_pct": [
+          87.0,
+          87.44
+        ]
+      },
+      {
+        "model": "AMTC-E",
+        "f1_pct": 86.07,
+        "calls_pct": 20.02,
+        "ci95_pct": [
+          85.84,
+          86.3
+        ]
+      },
+      {
+        "model": "AMTC-P",
+        "f1_pct": 87.06,
+        "calls_pct": 48.48,
+        "ci95_pct": [
+          86.84,
+          87.28
+        ]
+      }
+    ],
+    "Official (n = 359)": [
+      {
+        "model": "Character LSTM",
+        "f1_pct": 79.56,
+        "calls_pct": 0.0,
+        "ci95_pct": [
+          75.3,
+          83.55
+        ]
+      },
+      {
+        "model": "Word LSTM",
+        "f1_pct": 82.11,
+        "calls_pct": 0.0,
+        "ci95_pct": [
+          77.98,
+          86.02
+        ]
+      },
+      {
+        "model": "BERT",
+        "f1_pct": 84.91,
+        "calls_pct": 100.0,
+        "ci95_pct": [
+          81.05,
+          88.48
+        ]
+      },
+      {
+        "model": "AMTC-E",
+        "f1_pct": 84.66,
+        "calls_pct": 20.89,
+        "ci95_pct": [
+          80.77,
+          88.29
+        ]
+      },
+      {
+        "model": "AMTC-P",
+        "f1_pct": 85.2,
+        "calls_pct": 53.2,
+        "ci95_pct": [
+          81.42,
+          88.75
+        ]
+      }
+    ],
+    "TweetEval (n = 6,345)": [
+      {
+        "model": "Character LSTM",
+        "f1_pct": 61.92,
+        "calls_pct": 0.0,
+        "ci95_pct": [
+          60.73,
+          63.13
+        ]
+      },
+      {
+        "model": "Word LSTM",
+        "f1_pct": 61.67,
+        "calls_pct": 0.0,
+        "ci95_pct": [
+          60.46,
+          62.9
+        ]
+      },
+      {
+        "model": "BERT",
+        "f1_pct": 70.96,
+        "calls_pct": 100.0,
+        "ci95_pct": [
+          69.86,
+          72.09
+        ]
+      },
+      {
+        "model": "AMTC-E",
+        "f1_pct": 67.63,
+        "calls_pct": 36.97,
+        "ci95_pct": [
+          66.47,
+          68.81
+        ]
+      },
+      {
+        "model": "AMTC-P",
+        "f1_pct": 70.46,
+        "calls_pct": 75.93,
+        "ci95_pct": [
+          69.33,
+          71.59
+        ]
+      }
+    ]
+  },
+  "arabic": [
+    {
+      "model": "Morphology LSTM",
+      "f1_pct": 65.19222241506847,
+      "f1_sd_pct": 0.9772083821906,
+      "calls_pct": 0,
+      "calls_sd_pct": 0
+    },
+    {
+      "model": "Character LSTM",
+      "f1_pct": 60.12144843723418,
+      "f1_sd_pct": 1.5195266696698901,
+      "calls_pct": 0,
+      "calls_sd_pct": 0
+    },
+    {
+      "model": "MARBERT",
+      "f1_pct": 73.52544655454426,
+      "f1_sd_pct": 0.09828613727077,
+      "calls_pct": 100,
+      "calls_sd_pct": 0
+    },
+    {
+      "model": "AMTC-E",
+      "f1_pct": 68.39553137986886,
+      "f1_sd_pct": 1.04953497410703,
+      "calls_pct": 19.41261574074073,
+      "calls_sd_pct": 1.7439997281426998
+    },
+    {
+      "model": "AMTC-P",
+      "f1_pct": 70.63261533619237,
+      "f1_sd_pct": 0.60889635550939,
+      "calls_pct": 39.86111111111111,
+      "calls_sd_pct": 2.7419427902929
+    },
+    {
+      "model": "Confidence-only cascade",
+      "f1_pct": 68.31841528899497,
+      "f1_sd_pct": 1.0360165500583,
+      "calls_pct": 19.53124999999999,
+      "calls_sd_pct": 2.16103995281485
+    },
+    {
+      "model": "Learned-risk cascade",
+      "f1_pct": 68.43139640377443,
+      "f1_sd_pct": 0.91186246557302,
+      "calls_pct": 19.11168981481481,
+      "calls_sd_pct": 2.19206515852239
+    },
+    {
+      "model": "Two-stage LSTM only",
+      "f1_pct": 64.76797806813116,
+      "f1_sd_pct": 0.7658643649765,
+      "calls_pct": 0.0,
+      "calls_sd_pct": 0.0
+    }
+  ],
+  "arabic_per_seed": [
+    {
+      "seed": 42,
+      "model": "Morphology LSTM",
+      "f1_pct": 66.03697232702676,
+      "calls_pct": 0
+    },
+    {
+      "seed": 42,
+      "model": "MARBERT",
+      "f1_pct": 73.42007399649142,
+      "calls_pct": 100
+    },
+    {
+      "seed": 42,
+      "model": "AMTC-E",
+      "f1_pct": 69.49994466222451,
+      "calls_pct": 19.07118055555555
+    },
+    {
+      "seed": 42,
+      "model": "AMTC-P",
+      "f1_pct": 71.29861617455684,
+      "calls_pct": 36.86631944444444
+    },
+    {
+      "seed": 123,
+      "model": "Morphology LSTM",
+      "f1_pct": 64.12197832731314,
+      "calls_pct": 0
+    },
+    {
+      "seed": 123,
+      "model": "MARBERT",
+      "f1_pct": 73.61463807684696,
+      "calls_pct": 100
+    },
+    {
+      "seed": 123,
+      "model": "AMTC-E",
+      "f1_pct": 67.41120538227295,
+      "calls_pct": 21.30208333333333
+    },
+    {
+      "seed": 123,
+      "model": "AMTC-P",
+      "f1_pct": 70.10445617591459,
+      "calls_pct": 42.248263888888886
+    },
+    {
+      "seed": 2026,
+      "model": "Morphology LSTM",
+      "f1_pct": 65.4177165908655,
+      "calls_pct": 0
+    },
+    {
+      "seed": 2026,
+      "model": "MARBERT",
+      "f1_pct": 73.54162759029441,
+      "calls_pct": 100
+    },
+    {
+      "seed": 2026,
+      "model": "AMTC-E",
+      "f1_pct": 68.27544409510912,
+      "calls_pct": 17.864583333333332
+    },
+    {
+      "seed": 2026,
+      "model": "AMTC-P",
+      "f1_pct": 70.49477365810567,
+      "calls_pct": 40.46875
+    }
+  ],
+  "arabic_transformer_selection": [
+    {
+      "model": "MARBERT",
+      "config": 1,
+      "epoch": 1,
+      "train_loss": 0.5737305091037779,
+      "val_f1": 0.7481211588612253
+    },
+    {
+      "model": "MARBERT",
+      "config": 1,
+      "epoch": 2,
+      "train_loss": 0.4545779919609659,
+      "val_f1": 0.7499283482846579
+    },
+    {
+      "model": "MARBERT",
+      "config": 2,
+      "epoch": 1,
+      "train_loss": 0.5854083031518321,
+      "val_f1": 0.7361565774411836
+    },
+    {
+      "model": "MARBERT",
+      "config": 2,
+      "epoch": 2,
+      "train_loss": 0.4898898168868825,
+      "val_f1": 0.7408894030806887
+    },
+    {
+      "model": "ARBERT",
+      "config": 1,
+      "epoch": 1,
+      "train_loss": 0.6079434694396907,
+      "val_f1": 0.7080288556985996
+    },
+    {
+      "model": "ARBERT",
+      "config": 1,
+      "epoch": 2,
+      "train_loss": 0.5085357213465915,
+      "val_f1": 0.7135720625676495
+    },
+    {
+      "model": "ARBERT",
+      "config": 2,
+      "epoch": 1,
+      "train_loss": 0.6137456544508036,
+      "val_f1": 0.6974490513406832
+    },
+    {
+      "model": "ARBERT",
+      "config": 2,
+      "epoch": 2,
+      "train_loss": 0.5371329793439599,
+      "val_f1": 0.7080874960503261
+    }
+  ],
+  "latency": {
+    "english_external": [
+      {
+        "model": "AMTC-E",
+        "ms": 0.323
+      },
+      {
+        "model": "BERT",
+        "ms": 0.7133
+      }
+    ],
+    "arabic_official": [
+      {
+        "model": "AMTC-E",
+        "ms": 5.3692225865884255,
+        "sd_ms": 0.3894282450850564
+      },
+      {
+        "model": "AMTC-P",
+        "ms": 5.806835125867869,
+        "sd_ms": 0.4440614375485901
+      },
+      {
+        "model": "MARBERT",
+        "ms": 2.6998334926215706,
+        "sd_ms": 0.1138447610956347
+      }
+    ]
+  }
+}
