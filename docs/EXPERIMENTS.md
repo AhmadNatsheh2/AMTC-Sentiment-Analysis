@@ -219,11 +219,12 @@ The historical results are transcribed from submitted notebooks, not freshly rer
 
 The AMTC English project does not redistribute raw tweets or training datasets in the public repository.
 
-| Dataset           | Source                                                                                                                                                                                                | Usage                                                                                 |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Sentiment140 | [Kaggle — Sentiment140 training CSV](https://www.kaggle.com/datasets/kazanova/sentiment140) · [Stanford — original archive and official manual test](https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip) | Training corpus and internal holdout from the saved CSV; separate official manual test downloaded from Stanford |
-| TweetEval         | [https://github.com/cardiffnlp/tweeteval](https://github.com/cardiffnlp/tweeteval) and [https://huggingface.co/datasets/cardiffnlp/tweet_eval](https://huggingface.co/datasets/cardiffnlp/tweet_eval) | Official sentiment test only; binary polar subset, overlap audited                    |
-| Princeton WordNet | [https://www.nltk.org/howto/wordnet.html](https://www.nltk.org/howto/wordnet.html)                                                                                                                    | Controlled lexical recovery experiments                                               |
+| Dataset / resource | Data source | Loading method and usage |
+|---|---|---|
+| Sentiment140 training corpus | [Kaggle — Sentiment140 (kazanova)](https://www.kaggle.com/datasets/kazanova/sentiment140) | Reads the saved CSV from Google Drive for model training and the internal holdout |
+| Sentiment140 official manual test | [Stanford original archive](https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip) | Downloads the separate manually labeled official test |
+| TweetEval sentiment | [Cardiff NLP benchmark](https://github.com/cardiffnlp/tweeteval) | Loads the official sentiment test from [Hugging Face](https://huggingface.co/datasets/cardiffnlp/tweet_eval); binary polar subset, overlap audited |
+| Princeton WordNet | [NLTK WordNet](https://www.nltk.org/howto/wordnet.html) | Controlled lexical recovery experiments |
 
 Sentiment140 uses weak emoticon-derived labels in its 1.6M training corpus; the official test is separately manually labeled. TweetEval has three sentiment classes; this study excludes neutral for a binary evaluation. Obtain the data directly from the original sources and review applicable data-use and redistribution terms. The original source CSV must be used for exact replay, with matching archived manifests and protocols.
 
