@@ -64,7 +64,7 @@ The experiments compare original and general preprocessing, with and without Wor
 
 ## Data and evaluation
 
-- **Sentiment140:** original 1.6 million weakly labeled English tweets; 1,574,062 retained after preprocessing and filtering. The internal test has 88,174 examples. Source: [Stanford archive](https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip). See the English data sources section below.
+- **Sentiment140:** original 1.6 million weakly labeled English tweets; 1,574,062 retained after preprocessing and filtering. The internal test has 88,174 examples. Training corpus distribution: [Kaggle — Sentiment140 training CSV](https://www.kaggle.com/datasets/kazanova/sentiment140); the notebook reads the saved CSV from Google Drive. [Stanford — original archive and official manual test](https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip). See the English data sources section below.
 - **TweetEval sentiment:** external official test split; neutral texts excluded and exact overlap audited. Primary external evaluation: 6,345 binary examples.
 - **Official Sentiment140 manual benchmark:** separate 359-example binary subset of the 498 official examples; 358 after exact overlap removal and 352 after normalized-overlap exclusion.
 
@@ -221,7 +221,7 @@ The AMTC English project does not redistribute raw tweets or training datasets i
 
 | Dataset           | Source                                                                                                                                                                                                | Usage                                                                                 |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Sentiment140      | [https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip](https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip)                                                                      | Original training corpus, exact historical holdout and official manually labeled test |
+| Sentiment140 | [Kaggle — Sentiment140 training CSV](https://www.kaggle.com/datasets/kazanova/sentiment140) · [Stanford — original archive and official manual test](https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip) | Training corpus and internal holdout from the saved CSV; separate official manual test downloaded from Stanford |
 | TweetEval         | [https://github.com/cardiffnlp/tweeteval](https://github.com/cardiffnlp/tweeteval) and [https://huggingface.co/datasets/cardiffnlp/tweet_eval](https://huggingface.co/datasets/cardiffnlp/tweet_eval) | Official sentiment test only; binary polar subset, overlap audited                    |
 | Princeton WordNet | [https://www.nltk.org/howto/wordnet.html](https://www.nltk.org/howto/wordnet.html)                                                                                                                    | Controlled lexical recovery experiments                                               |
 
