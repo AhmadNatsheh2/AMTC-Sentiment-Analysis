@@ -6,7 +6,7 @@ Experimental detail for the final manuscript and the historical experiments. Sav
 
 ## Final manuscript: official Arabic ASTC experiment
 
-The paper's primary Arabic evaluation preserves the official ASTC test file and uses a fixed split seed of 42 and training seeds 42, 123, and 2026.
+The paper's primary Arabic evaluation uses the [Arabic Sentiment Twitter Corpus (ASTC) originally distributed on Kaggle by mksaad](https://www.kaggle.com/datasets/mksaad/arabic-sentiment-twitter-corpus). The notebooks load the ASAS AI mirror of this dataset. The evaluation preserves the official ASTC test file and uses a fixed split seed of 42 and training seeds 42, 123, and 2026.
 
 **Source notebook:** [AMTC_Arabic_Official_3Seeds.ipynb](../AMTC_Arabic_Official_3Seeds.ipynb). The original code and saved run outputs include the full official test and the deduplicated secondary evaluation. The notebook also contains a small smoke test; use the full run for manuscript results. The [V4.1 development notebook](../AMTC_Arabic_V4_1_Verified_Full_OOV_Drive.ipynb) remains separately available.
 
@@ -146,7 +146,7 @@ The supplied V4.1 notebook reproduces the historical V2 experiment and tests whe
 
 ## Dataset
 
-ASTC, loaded from the ASAS AI Hugging Face mirror. Raw rows: 56,795; retained after label/text filtering, duplicate and conflicting-label removal, and near-duplicate cleaning: 34,161 (17,771 negative and 16,390 positive). The supplied train/test subsets were combined for cleaning and the seven research splits; this is not a score on the mirror's original official test.
+ASTC, originally distributed on Kaggle by mksaad and loaded programmatically from the ASAS AI mirror. Raw rows: 56,795; retained after label/text filtering, duplicate and conflicting-label removal, and near-duplicate cleaning: 34,161 (17,771 negative and 16,390 positive). The supplied train/test subsets were combined for cleaning and the seven research splits; this is not a score on the mirror's original official test.
 
 | Split                           | Number of examples |
 | ------------------------------- | ------------------ |
@@ -229,8 +229,8 @@ Sentiment140 uses weak emoticon-derived labels in its 1.6M training corpus; the 
 
 ## Arabic data sources
 
-- Exact dataset loaded by the notebook: [https://huggingface.co/datasets/asas-ai/Arabic_Sentiment_Twitter_Corpus](https://huggingface.co/datasets/asas-ai/Arabic_Sentiment_Twitter_Corpus)
-- Original distribution linked by the dataset card: [https://www.kaggle.com/datasets/mksaad/arabic-sentiment-twitter-corpus](https://www.kaggle.com/datasets/mksaad/arabic-sentiment-twitter-corpus)
+- **Original data source:** [Arabic Sentiment Twitter Corpus (ASTC), mksaad, Kaggle](https://www.kaggle.com/datasets/mksaad/arabic-sentiment-twitter-corpus).
+- Programmatic access: [ASAS AI Hugging Face mirror](https://huggingface.co/datasets/asas-ai/Arabic_Sentiment_Twitter_Corpus), whose dataset card explicitly identifies this Kaggle distribution as its source.
 - The Hugging Face mirror identifies its license as CDLA-Sharing-1.0; review the upstream terms and platform rules before any redistribution.
 - Arabic WordNet through Open Multilingual Wordnet: [https://www.nltk.org/howto/wordnet.html](https://www.nltk.org/howto/wordnet.html)
 - CAMeL Tools: [https://github.com/CAMeL-Lab/camel_tools](https://github.com/CAMeL-Lab/camel_tools)
