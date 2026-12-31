@@ -86,6 +86,24 @@ The following are the manuscript results for the English internal benchmark (see
 
 On the exact-decontaminated external TweetEval binary set, AMTC-E E0 achieved 67.63% Macro F1; the general-preprocessing AMTC-P E2 achieved 71.78%, compared with 71.84% for standalone general BERT, while invoking BERT for 83.75% of texts. Domain shift increased routing demand. The separate, small official Sentiment140 benchmark is described in the [detailed experiments](docs/EXPERIMENTS.md).
 
+### Arabic: V4.1 development experiment vs. official three-seed evaluation
+
+Both notebooks are retained as part of the research workflow.
+
+| Evaluation detail | [V4.1 development experiment](AMTC_Arabic_V4_1_Verified_Full_OOV_Drive.ipynb) | [Official Arabic experiment (manuscript)](AMTC_Arabic_Official_3Seeds.ipynb) |
+|---|---:|---:|
+| Evaluation cohort | Internal holdout | Separate official ASTC test |
+| Test examples | 2,440 | 11,520 |
+| Training seeds | 42 | 42, 123, 2026 |
+| Model-training examples | 24,401 | 19,503 |
+| AMTC-E Macro F1 | 67.81% | 68.40% ± 1.05 pp |
+| AMTC-E MARBERT calls | 18.85% | 19.41% |
+| AMTC-P Macro F1 | 70.41% | 70.63% ± 0.61 pp |
+| AMTC-P MARBERT calls | 43.03% | 39.86% |
+| Standalone MARBERT Macro F1 | 73.58% | 73.53% ± 0.10 pp |
+
+The official results report mean ± sample standard deviation across three training seeds. V4.1 reports a single seed on a different test cohort. Differences between columns describe the two experimental settings, not a controlled performance improvement. Use the official three-seed results when citing the manuscript.
+
 ### Arabic: additional tokenization and routing experiments
 
 The following figures document the V4.1 development experiment (2,440 test examples). See [development results](docs/EXPERIMENTS.md#arabic-development-experiments--v41) for its separate evaluation protocol.
@@ -116,9 +134,10 @@ See the **[complete technical documentation](docs/EXPERIMENTS.md)** for split co
 | Notebook | Contents |
 |---|---|
 | [English — datatw_ai_english.ipynb](datatw_ai_english.ipynb) | Training, BERT epoch selection, calibration, routing, OOV experiments, internal and external evaluation, error and efficiency analysis |
+| [Arabic official experiment — AMTC_Arabic_Official_3Seeds.ipynb](AMTC_Arabic_Official_3Seeds.ipynb) | Official ASTC train/test protocol, six-tokenizer selection, calibration, adaptive routing, three training seeds, statistical analysis and saved aggregate results |
 | [Arabic development experiment — AMTC_Arabic_V4_1_Verified_Full_OOV_Drive.ipynb](AMTC_Arabic_V4_1_Verified_Full_OOV_Drive.ipynb) | Six tokenizers, 24 LSTM trials, four Transformer trials, model selection, OOV comparison, statistical and resource evaluation |
 
-The linked source notebooks are intended for Google Colab with a GPU and seed 42. For the official Arabic evaluation, use the corresponding official-test configuration and the three training seeds. The public English copy retains all research code cells; four local administrative cells for deleting/exporting/downloading Drive files are omitted. The public Arabic copy retains every original code cell. Stored notebook outputs, including raw tweet examples, were cleared; the selected aggregate plots above are separately preserved from the original notebooks.
+The notebooks are intended for Google Colab with a GPU. English and V4.1 use training seed 42; the official Arabic notebook uses split seed 42 and training seeds 42, 123 and 2026. The English public copy retains the research code cells, with four local administrative cells omitted. The V4.1 public copy retains its original research code cells. Stored outputs were cleared from those two public copies; their selected aggregate figures are preserved separately. The official Arabic notebook retains its original code and saved execution outputs, including the three-seed aggregate results.
 
 **Reproduce in an isolated workspace.** Use the training notebook, recorded splits, original data and archived checkpoints corresponding to the experiment being reproduced. Do not Run All against the only copy of the original artifacts. The public source has been checked against the supplied originals, but not retrained or independently reproduced. Complete model weights and experimental archives are not included in this public repository.
 
